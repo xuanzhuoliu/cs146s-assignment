@@ -1,0 +1,16 @@
+Autograder Results
+
+The run did not pass. Cost: $0.6667.
+
+Correctness (29.76/35)
+run.sh exited with code 0 after 319.5s
+repair 0.76
+  incident    13 of 17 scenarios passed
+  regressions 51 of 51 scenarios passed
+  compat      8 of 8 scenarios passed
+impact 1.00
+the run did not pass (a pass needs repair 1.00 and impact 1.00)
+Cost (35/35)
+cost $0.6667, model requests: 31
+  claude-sonnet-5-5: $0.6667  in 62  out 31,015  cache read 1,524,316  cache write 81,617
+baseline $1.5000; full credit at or below $0.7500

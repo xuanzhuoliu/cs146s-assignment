@@ -1,0 +1,45 @@
+{
+  "submission_id": 452844060,
+  "url": "https://www.gradescope.com/courses/1396510/assignments/9065912/submissions/452844060",
+  "submitted_date_pacific": "2026-12-02",
+  "method": "GitHub",
+  "repository": "xuanzhuoliu/cs146s-assignment",
+  "branch": "codex/week6-autograder",
+  "commit": "0266046dea6e1d3c93e4d42d54123979c10b71e6",
+  "source_commit": "bd287f5153b4231c7a39f5088c87dd499d08888c",
+  "initial_status": "Submitted successfully; downloading repository from GitHub",
+  "staff_instruction": "Use GitHub submission; no late penalty will be applied",
+  "staff_reply_url": "https://edstem.org/us/courses/106077/discussion/8565065?answer=19854022",
+  "submitted_time_pacific": "2026-12-02 08:26",
+  "status": "Grading completed",
+  "autograder_score": 64.76,
+  "max_score": 70,
+  "correctness_score": 29.76,
+  "cost_score": 35,
+  "repair_displayed": 0.76,
+  "impact": 1.0,
+  "full_pass": false,
+  "incident": {
+    "passed": 13,
+    "total": 17
+  },
+  "regressions": {
+    "passed": 51,
+    "total": 51
+  },
+  "compat": {
+    "passed": 8,
+    "total": 8
+  },
+  "cost_displayed_usd": 0.6667,
+  "exit_code": 0,
+  "duration_seconds": 319.5,
+  "model_requests": 31,
+  "tokens": {
+    "model": "claude-sonnet-5-5",
+    "input": 62,
+    "output": 31015,
+    "cache_read": 1524316,
+    "cache_write": 81617
+  }
+}

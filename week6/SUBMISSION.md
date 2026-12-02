@@ -24,14 +24,16 @@ python3 tools/practice.py --keep
 
 ## Gradescope 当前状态与下一步
 
-Autograder 入口已恢复，但 11 月 23 日上传被拒绝；当晚 20:47（Pacific）重新上传 266 个文件仍得到相同错误：assignment outline 尚未配置。刷新后仍为 No Submission，没有生成正式提交或评分。需等待课程端修复。
+12 月 2 日已通过 GitHub 成功提交 Autograder，编号 [452844060](https://www.gradescope.com/courses/1396510/assignments/9065912/submissions/452844060)，已获得 **64.76/70**：正确性 29.76/35，成本 35/35；impact 1.00，事故场景 13/17、回归 51/51、兼容性 8/8，费用 $0.6667，运行 319.5 秒。仍有 4 个事故场景未通过，不能称为全部通过。
 
-1. 课程端修复后，将 `CS146S-week6-submission.zip` 上传到 **Assignment 6 (Autograder)**。压缩包根目录直接包含 `run.sh`，不套一层 week6。
-2. 等待评分，保存实际修复分、影响报告分、成本和是否通过。总共最多三次正式提交；当前本次工作尚未使用任何一次。
-3. 将实际评分写入 `writeup.md` 的 Part III，更新 GitHub。
-4. 向 **Assignment 6 (Writeup)** 提交仓库链接：https://github.com/xuanzhuoliu/cs146s-assignment ，并填写实际用于评分的 commit hash。后续更新报告时必须同时更新此 hash。
-
-目前正式评分栏保留“Not measured”，不能用练习评分冒充。isaackann 和 vdaita 已是仓库 collaborator；mihail911 的邀请已存在，尚待接受。patrickhua 的读写权限邀请也已发出，尚待接受。
+- 仓库：`xuanzhuoliu/cs146s-assignment`
+- Autograder 分支：`codex/week6-autograder`
+- Autograder commit：`0266046dea6e1d3c93e4d42d54123979c10b71e6`
+- 该分支根目录直接包含 `run.sh` 和全部 Week 6 文件，内容来自原提交 `bd287f5153b4231c7a39f5088c87dd499d08888c`。
+- 11 月 23、28、30 日的 ZIP 上传均被服务器拒绝，没有生成正式提交；这次是第一份成功创建的正式提交。
+- Isaac 在 [私密 Ed 回复](https://edstem.org/us/courses/106077/discussion/8565065?answer=19854022) 中明确要求使用 GitHub 提交，并确认不会扣迟交分。
+- 实际结果已写入 writeup 的 Part III；Writeup 应引用包含本次报告更新的 master commit。用于 Autograder 的分支保留原运行版本。
+- 本次没有再次运行 Autograder；第 1 次提交保持生效，按课程三次限制还余两次机会。
 
 ## 你需要能解释的三个要点
 

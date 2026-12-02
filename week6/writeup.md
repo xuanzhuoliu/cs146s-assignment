@@ -73,14 +73,27 @@ Both runs used identical `run.sh` and `workflow.md`. They passed 2 of 2 full tri
 
 ## Part III: Graded submissions
 
-**No graded run has been created.** On November 23 both Assignment 6 entries became visible. Uploading the prepared 265-file archive to Assignment 6 (Autograder), assignment 9065912, was rejected with: “The outline for this assignment has not been set up yet. Notify your instructor to fix this problem.” The dashboard still shows No Submission; no submission ID or graded result was returned. Evidence is in `evidence/gradescope-upload-blocked-2026-11-23.json`. This configuration issue must be resolved by course staff before the held-out run can proceed.
+The first formal submission was accepted on December 2, 2026 via Gradescope's GitHub submission method: [submission 452844060](https://www.gradescope.com/courses/1396510/assignments/9065912/submissions/452844060). It uses `xuanzhuoliu/cs146s-assignment`, branch `codex/week6-autograder`, commit `0266046dea6e1d3c93e4d42d54123979c10b71e6`. This branch places the exact `week6/` tree from commit `bd287f5153b4231c7a39f5088c87dd499d08888c` at the repository root. All 267 files matched the prepared ZIP before submission; a download from Gradescope confirmed identical content for the 266 common files (Gradescope omitted `.gitignore` and added `metadata.yml`). No agent configuration or service code was changed for this packaging step.
 
-A fresh retry on November 23 at 8:47 PM Pacific uploaded the updated 266-file archive and received the same outline-configuration error. After reloading the course dashboard, Assignment 6 (Autograder) still showed **No Submission**. The retry therefore produced no held-out result to report. The timestamp, archive checksum, and response are recorded in `evidence/gradescope-upload-retry-2026-11-23.json`.
+### Submission history and infrastructure failures
+
+- November 23: ZIP uploads were rejected because the assignment outline was not configured. The initial attempt and 8:47 PM Pacific retry are recorded in `evidence/gradescope-upload-blocked-2026-11-23.json` and `evidence/gradescope-upload-retry-2026-11-23.json`.
+- November 28 and November 30: ZIP uploads returned HTTP 500 errors, and the dashboard continued to show No Submission. These attempts produced no submission ID or held-out result.
+- November 30: [Isaac's reply to my private Ed post](https://edstem.org/us/courses/106077/discussion/8565065?answer=19854022) instructed me to use GitHub submission and confirmed that no late penalty would apply. The Writeup had already been submitted before the original November 29 deadline.
+- December 2: GitHub submission succeeded. The first formal run completed normally; its results are recorded below.
 
 | Submission | Repair | Impact | Passed? | Cost | Status |
 | --- | --- | --- | --- | --- | --- |
-| Upload attempt, no graded submission created | Not measured | Not measured | Not measured | Not measured | Rejected: assignment outline not configured |
+| 452844060 | 0.76 (13/17 incident; all other categories passed) | 1.00 | No | $0.6667 | 64.76/70; exit code 0; 319.5 s |
 
-Starter-versus-held-out transfer cannot yet be measured. Practice numbers are not awarded grades. The published cost score saturates at $0.75 and reaches zero at $1.50, but the held-out run's own cost and correctness determine the score. When the course fixes the Autograder entry, upload the prepared zip, record the actual results here, push the revision, and update the Writeup submission to the new commit hash. The Writeup entry requests both a repository URL and the exact commit hash, so a later push alone does not update the version to be graded.
+The formal score is **64.76/70**: correctness **29.76/35**, cost **35/35**. It passed **13/17 incident**, **51/51 regression**, and **8/8 compatibility** scenarios, with impact **1.00**. Gradescope displays repair rounded to 0.76; with the other categories fully passing, the underlying incident fraction is 13/17. The run exited with code 0 after 319.5 seconds and made 31 model requests. A full pass requires both repair and impact to equal 1.00, so this run did **not** fully pass despite receiving full cost credit.
 
-The confirmed due date is November 29, 2026, 11:59 PM Pacific; Gradescope also displays a late deadline of December 6. The normal deadline matches [the staff release announcement](https://edstem.org/us/courses/106077/discussion/8535869).
+| Model | Input | Output | Cache read | Cache write | Cost (displayed) |
+| --- | --- | --- | --- | --- | --- |
+| claude-sonnet-5-5 | 62 | 31,015 | 1,524,316 | 81,617 | $0.6667 |
+
+The held-out cost was about 55.6% below the staff baseline of $1.50 and below the $0.75 full-credit threshold. It was also about 17.6% below the final setup's mean starter cost of $0.809451. These comparisons use Gradescope's displayed, rounded cost. The formal feedback did not include a separate count of refused requests, so that quantity is not reported as zero. Raw visible feedback is preserved in `evidence/gradescope-result-452844060.txt`.
+
+**What transferred and what did not.** The setup produced an exact-scoring impact report, preserved every tested regression and compatibility behavior, and finished within the time and cost limits. However, the two full starter passes did not generalize to a complete held-out repair: four incident scenarios still failed. The feedback does not disclose the scenario identities, held-out incident, or agent output, so it does not support a diagnosis of those four failures. The acceptance review improved the observed starter reliability but was insufficient to ensure all unseen incident requirements were covered. Broader task-driven verification is a plausible next experiment, not a validated fix. No second graded attempt was made; this first submission remains active and two formal opportunities remain under the three-submission limit.
+
+Gradescope now lists November 30, 2026 at 11:59 PM Pacific as the Autograder due date and December 6 at 11:59 PM as its late close. Its late label is separate from the staff's explicit no-penalty assurance above. The Writeup submission must reference the exact updated repository commit; pushing a later revision alone does not change the version to be graded.
